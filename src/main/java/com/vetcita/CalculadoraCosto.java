@@ -6,13 +6,19 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.DayOfWeek;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class CalculadoraCosto {
 
-    // Constantes del negocio
-    private static final int HORA_APERTURA = 8;
-    private static final int HORA_CIERRE = 17;
+    private static final LocalTime HORA_APERTURA =
+            LocalTime.of(8, 0);
+
+    private static final LocalTime HORA_CIERRE =
+            LocalTime.of(17, 0);
 
     private static final BigDecimal PORCENTAJE_RECARGO =
             new BigDecimal("0.40");
@@ -22,15 +28,17 @@ public class CalculadoraCosto {
     private static final BigDecimal MONTO_DESCUENTO =
             new BigDecimal("10.00");
 
-    // Calcular el costo de una cita
+    private static final DateTimeFormatter FORMATO_FECHA =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
     public BigDecimal calcularCosto(
             Especie especie,
-            int hora,
+            LocalDateTime fechaHora,
             boolean urgencia,
             int visitasPrevias
     ) throws CitaException {
 
-        validarHorario(hora);
+        validarHorario(fechaHora);
 
         if (especie == null) {
             throw new EspecieNoAtendidaException("null");
@@ -47,27 +55,29 @@ public class CalculadoraCosto {
         return costo.setScale(2, RoundingMode.HALF_UP);
     }
 
-    // Validar horario de atención
-    private void validarHorario(int hora)
+    private void validarHorario(LocalDateTime fechaHora)
             throws HorarioNoAtendidoException {
 
-        if (hora < HORA_APERTURA || hora > HORA_CIERRE) {
-            throw new HorarioNoAtendidoException(hora);
+        if (fechaHora.getDayOfWeek() == DayOfWeek.SUNDAY) {
+            throw new HorarioNoAtendidoException(fechaHora);
+        }
+
+        LocalTime hora = fechaHora.toLocalTime();
+
+        if (hora.isBefore(HORA_APERTURA)
+                || hora.isAfter(HORA_CIERRE)) {
+            throw new HorarioNoAtendidoException(fechaHora);
         }
     }
 
-    // Aplicar recargo del 40 %
     private BigDecimal aplicarRecargo(BigDecimal costo) {
-
         return costo.add(costo.multiply(PORCENTAJE_RECARGO));
     }
 
-    // Aplicar descuento por cliente frecuente
     private BigDecimal aplicarDescuento(
             BigDecimal costo,
             int visitasPrevias
     ) {
-
         if (visitasPrevias >= MINIMO_VISITAS) {
             return costo.subtract(MONTO_DESCUENTO);
         }
@@ -75,7 +85,6 @@ public class CalculadoraCosto {
         return costo;
     }
 
-    // Procesar una lista de solicitudes
     public ResumenLote procesarLote(List<SolicitudCita> solicitudes) {
 
         ResumenLote resumen = new ResumenLote();
@@ -91,7 +100,6 @@ public class CalculadoraCosto {
                     );
 
                 } catch (IllegalArgumentException e) {
-
                     throw new EspecieNoAtendidaException(
                             solicitud.getEspecie()
                     );
@@ -99,22 +107,24 @@ public class CalculadoraCosto {
 
                 BigDecimal costo = calcularCosto(
                         especie,
-                        solicitud.getHora(),
+                        solicitud.getFechaHora(),
                         solicitud.isUrgencia(),
                         solicitud.getVisitasPrevias()
                 );
 
                 String detalle = solicitud.getEspecie()
-                        + " - Hora: " + solicitud.getHora()
-                        + ":00 - Costo: S/ " + costo;
+                        + " - Fecha: "
+                        + solicitud.getFechaHora().format(FORMATO_FECHA)
+                        + " - Costo: S/ " + costo;
 
                 resumen.agregarAceptada(detalle, costo);
 
             } catch (CitaException e) {
 
                 String rechazo = solicitud.getEspecie()
-                        + " - Hora: " + solicitud.getHora()
-                        + ":00 - Motivo: " + e.getMessage();
+                        + " - Fecha: "
+                        + solicitud.getFechaHora().format(FORMATO_FECHA)
+                        + " - Motivo: " + e.getMessage();
 
                 resumen.agregarRechazada(rechazo);
             }
@@ -123,7 +133,6 @@ public class CalculadoraCosto {
         return resumen;
     }
 
-    // Guardar el resumen en un archivo
     public void guardarResumen(
             ResumenLote resumen,
             String nombreArchivo
