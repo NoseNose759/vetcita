@@ -1,0 +1,173 @@
+
+==================================================
+BITACORA DEL PROYECTO VETCITA
+==================================================
+
+Nombre del proyecto: VetCita
+Tecnologias utilizadas: Java 26, Maven, JUnit 5 y Git
+Repositorio GitHub:
+https://github.com/NoseNose759/vetcita.git
+
+1. DESARROLLO DEL PROYECTO
+--------------------------------------------------
+
+Durante el desarrollo de VetCita fui implementando las
+funciones principales para gestionar las solicitudes de
+citas veterinarias.
+
+Primero trabajé en el cálculo del costo de cada cita,
+teniendo en cuenta la especie de la mascota. Se asignaron
+las siguientes tarifas:
+
+- Perros: S/ 60.00
+- Gatos: S/ 50.00
+- Aves: S/ 45.00
+
+También agregué algunas condiciones para que el cálculo
+fuera más completo. Por ejemplo, cuando una cita es de
+urgencia se aplica un recargo del 40%, y cuando el cliente
+tiene cinco o más visitas anteriores recibe un descuento
+de S/ 10.00.
+
+Además, se estableció el horario de atención de 08:00 a
+17:00 y se configuró el sistema para que no acepte citas
+los domingos.
+
+Durante esta parte también trabajé con excepciones
+personalizadas para controlar los casos en los que una
+solicitud no cumple con las condiciones establecidas.
+
+Finalmente, incorporé el procesamiento de varias
+solicitudes y la generación del archivo resumen-citas.txt.
+
+2. ORGANIZACIÓN DEL PROYECTO CON GIT
+--------------------------------------------------
+
+A medida que avanzaba con el proyecto, fui utilizando Git
+para mantener un mejor control de los cambios realizados.
+
+Trabajé con las ramas main y develop para organizar el
+desarrollo. También creé la rama feature/feriados para
+trabajar en una funcionalidad adicional.
+
+Después integré los cambios de esa rama en develop y
+posteriormente pasé las modificaciones a main.
+
+Como parte de la organización del proyecto, creé la
+etiqueta v1.0.0 para identificar la primera versión
+estable del sistema.
+
+Por último, publiqué el repositorio en GitHub para tener
+una copia remota del proyecto.
+
+3. CONFIGURACIÓN DE MAVEN Y JUNIT 5
+--------------------------------------------------
+
+Después de completar las funciones principales, continué
+con la preparación del proyecto para realizar pruebas
+automatizadas.
+
+Para ello utilicé Maven, que me permitió administrar las
+dependencias, y agregué JUnit Jupiter en su versión
+5.11.4.
+
+También tuve que revisar la configuración de Java, ya que
+inicialmente la terminal estaba utilizando una versión
+diferente a la requerida. Finalmente, configuré el JDK 26
+para poder compilar y ejecutar correctamente el proyecto.
+
+Luego creé la clase CalculadoraCostoTest.java dentro de
+la carpeta src/test/java/com/vetcita.
+
+4. PRUEBAS REALIZADAS
+--------------------------------------------------
+
+Una vez configurado JUnit 5, preparé cinco pruebas para
+comprobar que los cálculos y las restricciones del
+sistema funcionaran correctamente.
+
+Las pruebas realizadas fueron:
+
+1. Verificar que el costo de una cita para un perro sea
+   de S/ 60.00.
+
+2. Comprobar que se aplique correctamente el recargo
+   por una cita de urgencia.
+
+3. Verificar el descuento para clientes con cinco visitas
+   anteriores.
+
+4. Comprobar que el sistema rechace las citas antes de
+   las 08:00.
+
+5. Verificar que no se permitan citas los domingos.
+
+Para ejecutar las pruebas utilicé el comando:
+
+mvn clean test
+
+El resultado fue satisfactorio: se ejecutaron las cinco
+pruebas y ninguna presentó errores o fallos.
+
+Resultado obtenido:
+- Pruebas ejecutadas: 5
+- Pruebas fallidas: 0
+- Errores: 0
+- Pruebas omitidas: 0
+- Estado final: BUILD SUCCESS.
+
+5. CONFIGURACIÓN DE GITHUB ACTIONS
+--------------------------------------------------
+
+Como siguiente paso, trabajé en la integración continua
+del proyecto utilizando GitHub Actions.
+
+Primero creé las carpetas .github/workflows y dentro de
+ellas el archivo ci.yml.
+
+En este archivo configuré un flujo llamado CI - VetCita,
+cuya finalidad es ejecutar automáticamente las pruebas
+cuando se realizan cambios en las ramas main y develop,
+o cuando se abre un Pull Request hacia ellas.
+
+También configuré el entorno de ejecución con Ubuntu,
+Java 26 mediante Eclipse Temurin y Maven.
+
+El comando establecido para ejecutar las verificaciones
+automáticas fue:
+
+mvn -B clean verify
+
+De esta manera, el proyecto puede comprobar si sigue
+funcionando correctamente cada vez que se publican
+nuevos cambios.
+
+6. PUBLICACIÓN Y ACTUALIZACIÓN EN GITHUB
+--------------------------------------------------
+
+Cuando terminé de configurar las pruebas y GitHub
+Actions, revisé los archivos modificados antes de
+publicarlos.
+
+También actualicé el archivo .gitignore para evitar que
+se incluyeran archivos generados durante la ejecución,
+como resumen-citas.txt.
+
+Después preparé los archivos necesarios y realicé el
+commit con el siguiente mensaje:
+
+Add JUnit 5 tests and GitHub Actions CI
+
+El identificador del commit fue d06850b.
+
+Finalmente, ejecuté el comando git push origin main
+para publicar los cambios en el repositorio remoto.
+
+
+--------------------------------------------------
+Fecha de actualización: 04/12/2026
+
+Proyecto: VetCita
+Estado: Desarrollo y configuración de pruebas
+automatizadas e integración continua completados.
+==================================================
