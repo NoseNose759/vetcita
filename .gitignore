@@ -28,6 +28,7 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
 # Proyecto VetCita - Maven
 target/
 
@@ -37,4 +38,5 @@ target/
 
 # Archivos sensibles
 .env
+# Archivos generados por VetCita
 resumen-citas.txt
