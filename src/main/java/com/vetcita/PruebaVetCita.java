@@ -30,9 +30,13 @@ public class PruebaVetCita {
                 new SolicitudCita("GATO",
                         LocalDateTime.of(2026, 12, 7, 18, 0), true, 3),
 
-                // Prueba de domingo: debe ser rechazada
+                // Primera prueba de domingo: debe ser rechazada
                 new SolicitudCita("PERRO",
-                        LocalDateTime.of(2026, 12, 6, 10, 0), false, 2)
+                        LocalDateTime.of(2026, 12, 6, 10, 0), false, 2),
+
+                // Segunda prueba de domingo: también debe ser rechazada
+                new SolicitudCita("GATO",
+                        LocalDateTime.of(2026, 12, 6, 14, 0), true, 3)
         );
 
         ResumenLote resumen = calculadora.procesarLote(solicitudes);
